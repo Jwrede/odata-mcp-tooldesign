@@ -209,10 +209,11 @@ What the numbers show, and what they do not:
   tools (7.2x). Per 1,000 mails Sonnet cost 24.32 USD with generated tools and 13.26 USD with curated
   tools, Haiku 1.54 and 0.72 USD. Most of the generated definitions are read from the prompt cache,
   so the cost ratio (1.8x for Sonnet) is smaller than the token ratio.
-- **Tool search cut input tokens by 65 to 69 % and made the runs more expensive.** With ToolSearch the
-  model needs extra turns to find and load tools (2.5 to 2.7 tool calls instead of 2.2 to 2.3, plus
-  the search calls, which the ERP log does not count), and the cheap cache reads of a fixed tool list
-  are gone: Sonnet 26.61 instead of 24.32 USD per 1,000 mails, Haiku 1.80 instead of 1.54 USD.
+- **Tool search cut input tokens by 65 to 69 % and made the runs more expensive.** With ToolSearch
+  the model needs more turns to find and load tools (5.7 to 5.9 instead of 4.2 to 4.4 per mail),
+  writes more to the prompt cache (4,200 to 5,300 instead of 2,200 to 2,800 tokens per mail) and
+  produces more output tokens, while the fixed generated list is mostly read from the cache:
+  Sonnet 26.61 instead of 24.32 USD per 1,000 mails, Haiku 1.80 instead of 1.54 USD.
 - **The universal tool was the cheapest generic design and the most error-prone.** The model does not
   see property names, guesses them (`salesOrder_ID`, `Items`, `name` on materials) and corrects
   itself after the OData error: 54 failed tool calls in 60 Haiku runs, 3.8 to 4.9 tool calls per mail
