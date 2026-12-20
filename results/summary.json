@@ -1,0 +1,312 @@
+{
+ "curated/haiku": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.0431,
+  "duration_s_median": 5.4,
+  "errors": 0,
+  "input_tokens_mean": 9565,
+  "no_answer": 0,
+  "output_tokens_mean": 753,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 1.77,
+  "tool_count": 10,
+  "tool_errors": 4,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "curated/sonnet": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.7956,
+  "duration_s_median": 8.9,
+  "errors": 0,
+  "input_tokens_mean": 9312,
+  "no_answer": 0,
+  "output_tokens_mean": 563,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 1.68,
+  "tool_count": 10,
+  "tool_errors": 3,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "generated/haiku": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.0921,
+  "duration_s_median": 6.8,
+  "errors": 0,
+  "input_tokens_mean": 68352,
+  "no_answer": 0,
+  "output_tokens_mean": 881,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.2,
+  "tool_count": 102,
+  "tool_errors": 9,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "generated/sonnet": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 1.4592,
+  "duration_s_median": 7.2,
+  "errors": 0,
+  "input_tokens_mean": 68035,
+  "no_answer": 0,
+  "output_tokens_mean": 667,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.28,
+  "tool_count": 102,
+  "tool_errors": 9,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "scoped/haiku": {
+  "answer_ok": 59,
+  "by_kind": {
+   "read": [
+    17,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.0648,
+  "duration_s_median": 6.0,
+  "errors": 1,
+  "input_tokens_mean": 26841,
+  "no_answer": 1,
+  "output_tokens_mean": 942,
+  "pass": 59,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.12,
+  "tool_count": 26,
+  "tool_errors": 9,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "scoped/sonnet": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 1.2988,
+  "duration_s_median": 7.9,
+  "errors": 0,
+  "input_tokens_mean": 24809,
+  "no_answer": 0,
+  "output_tokens_mean": 628,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.27,
+  "tool_count": 26,
+  "tool_errors": 9,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "toolsearch/haiku": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.1079,
+  "duration_s_median": 7.8,
+  "errors": 0,
+  "input_tokens_mean": 23855,
+  "no_answer": 0,
+  "output_tokens_mean": 1109,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.73,
+  "tool_count": 102,
+  "tool_errors": 10,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "toolsearch/sonnet": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 1.5967,
+  "duration_s_median": 8.0,
+  "errors": 0,
+  "input_tokens_mean": 20846,
+  "no_answer": 0,
+  "output_tokens_mean": 797,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 2.5,
+  "tool_count": 102,
+  "tool_errors": 4,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "universal/haiku": {
+  "answer_ok": 59,
+  "by_kind": {
+   "read": [
+    17,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.0742,
+  "duration_s_median": 8.6,
+  "errors": 1,
+  "input_tokens_mean": 14513,
+  "no_answer": 1,
+  "output_tokens_mean": 1305,
+  "pass": 59,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 4.9,
+  "tool_count": 1,
+  "tool_errors": 54,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ },
+ "universal/sonnet": {
+  "answer_ok": 60,
+  "by_kind": {
+   "read": [
+    18,
+    18
+   ],
+   "rule": [
+    27,
+    27
+   ],
+   "write": [
+    15,
+    15
+   ]
+  },
+  "cost_usd": 0.9533,
+  "duration_s_median": 8.7,
+  "errors": 0,
+  "input_tokens_mean": 10625,
+  "no_answer": 0,
+  "output_tokens_mean": 835,
+  "pass": 60,
+  "runs": 60,
+  "state_ok": 60,
+  "tool_calls_mean": 3.83,
+  "tool_count": 1,
+  "tool_errors": 19,
+  "unwanted_write_runs": 0,
+  "violation_runs": 0
+ }
+}

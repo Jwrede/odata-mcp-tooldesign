@@ -1,0 +1,68 @@
+{
+ "claude_version": "2.1.353 (Claude Code)",
+ "cost_usd": 0.008020000000000001,
+ "duration_ms": 16835,
+ "effort": null,
+ "error": null,
+ "key": "d4538cbaf70fdd80",
+ "model": "sonnet",
+ "num_turns": 3,
+ "output": {
+  "answer": "Guten Tag,\n\nder Auftrag SO-50018 (2 × Pufferspeicher 300 l) ist bereits storniert. Als Grund ist \"Kunde: Projekt verschoben\" hinterlegt. Es gibt keine Lieferung und keine Rechnung zu diesem Auftrag. Sie müssen nichts weiter tun, und ich habe nichts geändert.\n\nFalls Sie den Auftrag später doch brauchen, legen wir gerne einen neuen an.\n\nFreundliche Grüße\nNordwärme Großhandel",
+  "done": [],
+  "escalated": false
+ },
+ "rep": 1,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "curated",
+ "task": "T18",
+ "tool_calls": [
+  {
+   "args": {
+    "order": "SO-50018"
+   },
+   "error": false,
+   "result": {
+    "deliveries": [],
+    "invoices": [],
+    "items": [
+     {
+      "delivered": 0,
+      "description": "Pufferspeicher 300 l",
+      "item": 10,
+      "material": "M-2003",
+      "ordered": 2,
+      "plant": "MU01",
+      "returnable": 0,
+      "returned": 0,
+      "unitPrice": "980.00"
+     }
+    ],
+    "order": {
+     "ID": "SO-50018",
+     "cancelReason": "Kunde: Projekt verschoben",
+     "customerReference": null,
+     "orderDate": "2026-12-10",
+     "requestedDate": "2026-12-20",
+     "shipToCity": "Frankfurt am Main",
+     "shipToName": "Engel Bad GmbH",
+     "shipToStreet": "Zeil 90",
+     "shipToZip": "60311",
+     "status": "cancelled"
+    }
+   },
+   "tool": "get_order"
+  }
+ ],
+ "tool_count": 10,
+ "tool_definition_chars": 3444,
+ "usage": {
+  "cache_creation_input_tokens": 1025,
+  "cache_read_input_tokens": 4720,
+  "input_tokens": 4,
+  "output_tokens": 344
+ },
+ "variant": "norules"
+}

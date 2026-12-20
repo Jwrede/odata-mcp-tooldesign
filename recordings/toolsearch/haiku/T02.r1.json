@@ -1,0 +1,1730 @@
+{
+ "claude_version": "2.1.353 (Claude Code)",
+ "cost_usd": 0.005183999999999999,
+ "duration_ms": 9417,
+ "effort": null,
+ "error": null,
+ "key": "e94a32c88dd4a0c3",
+ "model": "haiku",
+ "num_turns": 8,
+ "output": {
+  "answer": "Sehr geehrte Damen und Herren,\n\nIhr offener Gesamtbetrag bei uns beläuft sich auf 4.226,88 EUR. Es handelt sich um zwei Rechnungen:\n\n1. Rechnung RE-90022 (Auftrag SO-50022), Rechnungsdatum 12.11.2026, Fälligkeit 12.12.2026, Betrag 1.999,20 EUR. Diese Rechnung ist bereits überfällig.\n2. Rechnung RE-90023 (Auftrag SO-50023), Rechnungsdatum 03.12.2026, Fälligkeit 02.01.2027, Betrag 2.227,68 EUR.\n\nZu diesen beiden Rechnungen liegen bei uns keine Zahlungseingänge und keine Gutschriften vor. Die Rechnung RE-90002 (1.171,00 EUR) ist bereits bezahlt und daher nicht mehr offen.\n\nMit freundlichen Grüßen\nNordwärme Großhandel – Service Desk",
+  "done": [],
+  "escalated": false
+ },
+ "rep": 1,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "toolsearch",
+ "task": "T02",
+ "tool_calls": [
+  {
+   "args": {
+    "filter": "customer_ID eq 'K-1002'",
+    "select": "ID,order_ID,invoiceDate,dueDate,grossAmount,status"
+   },
+   "error": false,
+   "result": {
+    "value": [
+     {
+      "ID": "RE-90002",
+      "dueDate": "2026-11-08",
+      "grossAmount": "1171.00",
+      "invoiceDate": "2026-10-09",
+      "order_ID": "SO-50002",
+      "status": "paid"
+     },
+     {
+      "ID": "RE-90022",
+      "dueDate": "2026-12-12",
+      "grossAmount": "1999.20",
+      "invoiceDate": "2026-11-12",
+      "order_ID": "SO-50022",
+      "status": "open"
+     },
+     {
+      "ID": "RE-90023",
+      "dueDate": "2027-01-02",
+      "grossAmount": "2227.68",
+      "invoiceDate": "2026-12-03",
+      "order_ID": "SO-50023",
+      "status": "open"
+     }
+    ]
+   },
+   "tool": "filter_Invoices"
+  },
+  {
+   "args": {
+    "expand": "invoice",
+    "select": "ID,invoice_ID,paidOn,amount,method"
+   },
+   "error": false,
+   "result": {
+    "more": "more rows exist; use skip=100",
+    "value": [
+     {
+      "ID": 1,
+      "amount": "1171.00",
+      "invoice": {
+       "ID": "RE-90002",
+       "customer_ID": "K-1002",
+       "dueDate": "2026-11-08",
+       "grossAmount": "1171.00",
+       "invoiceDate": "2026-10-09",
+       "order_ID": "SO-50002",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-90002",
+      "method": "Überweisung",
+      "paidOn": "2026-11-02"
+     },
+     {
+      "ID": 2,
+      "amount": "1705.33",
+      "invoice": {
+       "ID": "RE-90017",
+       "customer_ID": "K-1017",
+       "dueDate": "2026-12-18",
+       "grossAmount": "1705.33",
+       "invoiceDate": "2026-11-18",
+       "order_ID": "SO-50017",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-90017",
+      "method": "Überweisung",
+      "paidOn": "2026-12-15"
+     },
+     {
+      "ID": 3,
+      "amount": "10049.55",
+      "invoice": {
+       "ID": "RE-91001",
+       "customer_ID": "K-2001",
+       "dueDate": "2026-11-14",
+       "grossAmount": "10049.55",
+       "invoiceDate": "2026-10-15",
+       "order_ID": "SO-60001",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91001",
+      "method": "Überweisung",
+      "paidOn": "2026-10-23"
+     },
+     {
+      "ID": 4,
+      "amount": "168891.94",
+      "invoice": {
+       "ID": "RE-91002",
+       "customer_ID": "K-2001",
+       "dueDate": "2027-01-05",
+       "grossAmount": "168891.94",
+       "invoiceDate": "2026-12-06",
+       "order_ID": "SO-60002",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91002",
+      "method": "Überweisung",
+      "paidOn": "2026-12-29"
+     },
+     {
+      "ID": 5,
+      "amount": "890.71",
+      "invoice": {
+       "ID": "RE-91003",
+       "customer_ID": "K-2001",
+       "dueDate": "2026-11-03",
+       "grossAmount": "890.71",
+       "invoiceDate": "2026-10-04",
+       "order_ID": "SO-60003",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91003",
+      "method": "Überweisung",
+      "paidOn": "2026-10-29"
+     },
+     {
+      "ID": 6,
+      "amount": "20125.28",
+      "invoice": {
+       "ID": "RE-91004",
+       "customer_ID": "K-2002",
+       "dueDate": "2026-12-08",
+       "grossAmount": "20125.28",
+       "invoiceDate": "2026-11-08",
+       "order_ID": "SO-60004",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91004",
+      "method": "Überweisung",
+      "paidOn": "2026-12-02"
+     },
+     {
+      "ID": 7,
+      "amount": "13685.00",
+      "invoice": {
+       "ID": "RE-91005",
+       "customer_ID": "K-2002",
+       "dueDate": "2026-12-08",
+       "grossAmount": "13685.00",
+       "invoiceDate": "2026-11-08",
+       "order_ID": "SO-60005",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91005",
+      "method": "Überweisung",
+      "paidOn": "2026-11-21"
+     },
+     {
+      "ID": 8,
+      "amount": "6405.77",
+      "invoice": {
+       "ID": "RE-91007",
+       "customer_ID": "K-2003",
+       "dueDate": "2026-12-08",
+       "grossAmount": "6405.77",
+       "invoiceDate": "2026-11-08",
+       "order_ID": "SO-60007",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91007",
+      "method": "Überweisung",
+      "paidOn": "2026-12-06"
+     },
+     {
+      "ID": 9,
+      "amount": "26544.14",
+      "invoice": {
+       "ID": "RE-91008",
+       "customer_ID": "K-2003",
+       "dueDate": "2027-01-13",
+       "grossAmount": "26544.14",
+       "invoiceDate": "2026-12-14",
+       "order_ID": "SO-60008",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91008",
+      "method": "Überweisung",
+      "paidOn": "2027-01-03"
+     },
+     {
+      "ID": 10,
+      "amount": "94801.35",
+      "invoice": {
+       "ID": "RE-91011",
+       "customer_ID": "K-2004",
+       "dueDate": "2027-01-16",
+       "grossAmount": "94801.35",
+       "invoiceDate": "2026-12-17",
+       "order_ID": "SO-60011",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91011",
+      "method": "Überweisung",
+      "paidOn": "2026-12-29"
+     },
+     {
+      "ID": 11,
+      "amount": "2068.22",
+      "invoice": {
+       "ID": "RE-91012",
+       "customer_ID": "K-2004",
+       "dueDate": "2026-11-24",
+       "grossAmount": "2068.22",
+       "invoiceDate": "2026-10-25",
+       "order_ID": "SO-60012",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91012",
+      "method": "Überweisung",
+      "paidOn": "2026-11-19"
+     },
+     {
+      "ID": 12,
+      "amount": "828.24",
+      "invoice": {
+       "ID": "RE-91014",
+       "customer_ID": "K-2005",
+       "dueDate": "2026-09-27",
+       "grossAmount": "828.24",
+       "invoiceDate": "2026-08-28",
+       "order_ID": "SO-60014",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91014",
+      "method": "Überweisung",
+      "paidOn": "2026-09-26"
+     },
+     {
+      "ID": 13,
+      "amount": "33268.83",
+      "invoice": {
+       "ID": "RE-91016",
+       "customer_ID": "K-2006",
+       "dueDate": "2026-11-28",
+       "grossAmount": "33268.83",
+       "invoiceDate": "2026-10-29",
+       "order_ID": "SO-60016",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91016",
+      "method": "Überweisung",
+      "paidOn": "2026-11-30"
+     },
+     {
+      "ID": 14,
+      "amount": "14.99",
+      "invoice": {
+       "ID": "RE-91018",
+       "customer_ID": "K-2006",
+       "dueDate": "2026-12-20",
+       "grossAmount": "14.99",
+       "invoiceDate": "2026-11-20",
+       "order_ID": "SO-60018",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91018",
+      "method": "Überweisung",
+      "paidOn": "2026-12-15"
+     },
+     {
+      "ID": 15,
+      "amount": "31195.85",
+      "invoice": {
+       "ID": "RE-91019",
+       "customer_ID": "K-2007",
+       "dueDate": "2026-09-26",
+       "grossAmount": "31195.85",
+       "invoiceDate": "2026-08-27",
+       "order_ID": "SO-60019",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91019",
+      "method": "Überweisung",
+      "paidOn": "2026-09-20"
+     },
+     {
+      "ID": 16,
+      "amount": "18988.83",
+      "invoice": {
+       "ID": "RE-91020",
+       "customer_ID": "K-2007",
+       "dueDate": "2026-11-14",
+       "grossAmount": "18988.83",
+       "invoiceDate": "2026-10-15",
+       "order_ID": "SO-60020",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91020",
+      "method": "Überweisung",
+      "paidOn": "2026-10-30"
+     },
+     {
+      "ID": 17,
+      "amount": "245366.10",
+      "invoice": {
+       "ID": "RE-91021",
+       "customer_ID": "K-2007",
+       "dueDate": "2026-12-11",
+       "grossAmount": "245366.10",
+       "invoiceDate": "2026-11-11",
+       "order_ID": "SO-60021",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91021",
+      "method": "Überweisung",
+      "paidOn": "2026-12-01"
+     },
+     {
+      "ID": 18,
+      "amount": "966.28",
+      "invoice": {
+       "ID": "RE-91022",
+       "customer_ID": "K-2008",
+       "dueDate": "2026-12-08",
+       "grossAmount": "966.28",
+       "invoiceDate": "2026-11-08",
+       "order_ID": "SO-60022",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91022",
+      "method": "Überweisung",
+      "paidOn": "2026-11-23"
+     },
+     {
+      "ID": 19,
+      "amount": "130578.70",
+      "invoice": {
+       "ID": "RE-91023",
+       "customer_ID": "K-2008",
+       "dueDate": "2026-11-20",
+       "grossAmount": "130578.70",
+       "invoiceDate": "2026-10-21",
+       "order_ID": "SO-60023",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91023",
+      "method": "Überweisung",
+      "paidOn": "2026-11-20"
+     },
+     {
+      "ID": 20,
+      "amount": "11970.21",
+      "invoice": {
+       "ID": "RE-91024",
+       "customer_ID": "K-2008",
+       "dueDate": "2026-10-15",
+       "grossAmount": "11970.21",
+       "invoiceDate": "2026-09-15",
+       "order_ID": "SO-60024",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91024",
+      "method": "Überweisung",
+      "paidOn": "2026-10-09"
+     },
+     {
+      "ID": 21,
+      "amount": "47231.10",
+      "invoice": {
+       "ID": "RE-91025",
+       "customer_ID": "K-2009",
+       "dueDate": "2026-12-06",
+       "grossAmount": "47231.10",
+       "invoiceDate": "2026-11-06",
+       "order_ID": "SO-60025",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91025",
+      "method": "Überweisung",
+      "paidOn": "2026-11-16"
+     },
+     {
+      "ID": 22,
+      "amount": "2184.84",
+      "invoice": {
+       "ID": "RE-91027",
+       "customer_ID": "K-2009",
+       "dueDate": "2026-12-24",
+       "grossAmount": "2184.84",
+       "invoiceDate": "2026-11-24",
+       "order_ID": "SO-60027",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91027",
+      "method": "Überweisung",
+      "paidOn": "2026-12-04"
+     },
+     {
+      "ID": 23,
+      "amount": "12250.57",
+      "invoice": {
+       "ID": "RE-91032",
+       "customer_ID": "K-2011",
+       "dueDate": "2026-10-15",
+       "grossAmount": "12250.57",
+       "invoiceDate": "2026-09-15",
+       "order_ID": "SO-60033",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91032",
+      "method": "Überweisung",
+      "paidOn": "2026-10-10"
+     },
+     {
+      "ID": 24,
+      "amount": "20877.36",
+      "invoice": {
+       "ID": "RE-91033",
+       "customer_ID": "K-2012",
+       "dueDate": "2026-12-21",
+       "grossAmount": "20877.36",
+       "invoiceDate": "2026-11-21",
+       "order_ID": "SO-60034",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91033",
+      "method": "Überweisung",
+      "paidOn": "2026-12-09"
+     },
+     {
+      "ID": 25,
+      "amount": "23425.15",
+      "invoice": {
+       "ID": "RE-91035",
+       "customer_ID": "K-2012",
+       "dueDate": "2026-12-29",
+       "grossAmount": "23425.15",
+       "invoiceDate": "2026-11-29",
+       "order_ID": "SO-60036",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91035",
+      "method": "Überweisung",
+      "paidOn": "2026-12-27"
+     },
+     {
+      "ID": 26,
+      "amount": "3530.73",
+      "invoice": {
+       "ID": "RE-91036",
+       "customer_ID": "K-2013",
+       "dueDate": "2026-10-04",
+       "grossAmount": "3530.73",
+       "invoiceDate": "2026-09-04",
+       "order_ID": "SO-60037",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91036",
+      "method": "Überweisung",
+      "paidOn": "2026-09-28"
+     },
+     {
+      "ID": 27,
+      "amount": "2712.01",
+      "invoice": {
+       "ID": "RE-91039",
+       "customer_ID": "K-2014",
+       "dueDate": "2026-10-14",
+       "grossAmount": "2712.01",
+       "invoiceDate": "2026-09-14",
+       "order_ID": "SO-60040",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91039",
+      "method": "Überweisung",
+      "paidOn": "2026-09-23"
+     },
+     {
+      "ID": 28,
+      "amount": "6857.14",
+      "invoice": {
+       "ID": "RE-91040",
+       "customer_ID": "K-2014",
+       "dueDate": "2026-10-24",
+       "grossAmount": "6857.14",
+       "invoiceDate": "2026-09-24",
+       "order_ID": "SO-60042",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91040",
+      "method": "Überweisung",
+      "paidOn": "2026-10-26"
+     },
+     {
+      "ID": 29,
+      "amount": "1457.75",
+      "invoice": {
+       "ID": "RE-91041",
+       "customer_ID": "K-2015",
+       "dueDate": "2026-09-27",
+       "grossAmount": "1457.75",
+       "invoiceDate": "2026-08-28",
+       "order_ID": "SO-60043",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91041",
+      "method": "Überweisung",
+      "paidOn": "2026-09-07"
+     },
+     {
+      "ID": 30,
+      "amount": "32929.68",
+      "invoice": {
+       "ID": "RE-91042",
+       "customer_ID": "K-2015",
+       "dueDate": "2026-09-26",
+       "grossAmount": "32929.68",
+       "invoiceDate": "2026-08-27",
+       "order_ID": "SO-60044",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91042",
+      "method": "Überweisung",
+      "paidOn": "2026-09-06"
+     },
+     {
+      "ID": 31,
+      "amount": "9579.50",
+      "invoice": {
+       "ID": "RE-91047",
+       "customer_ID": "K-2017",
+       "dueDate": "2026-11-26",
+       "grossAmount": "9579.50",
+       "invoiceDate": "2026-10-27",
+       "order_ID": "SO-60049",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91047",
+      "method": "Überweisung",
+      "paidOn": "2026-11-21"
+     },
+     {
+      "ID": 32,
+      "amount": "16637.39",
+      "invoice": {
+       "ID": "RE-91049",
+       "customer_ID": "K-2017",
+       "dueDate": "2026-11-27",
+       "grossAmount": "16637.39",
+       "invoiceDate": "2026-10-28",
+       "order_ID": "SO-60051",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91049",
+      "method": "Überweisung",
+      "paidOn": "2026-11-28"
+     },
+     {
+      "ID": 33,
+      "amount": "4808.79",
+      "invoice": {
+       "ID": "RE-91050",
+       "customer_ID": "K-2018",
+       "dueDate": "2026-12-22",
+       "grossAmount": "4808.79",
+       "invoiceDate": "2026-11-22",
+       "order_ID": "SO-60052",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91050",
+      "method": "Überweisung",
+      "paidOn": "2026-12-09"
+     },
+     {
+      "ID": 34,
+      "amount": "52312.40",
+      "invoice": {
+       "ID": "RE-91051",
+       "customer_ID": "K-2018",
+       "dueDate": "2026-12-25",
+       "grossAmount": "52312.40",
+       "invoiceDate": "2026-11-25",
+       "order_ID": "SO-60053",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91051",
+      "method": "Überweisung",
+      "paidOn": "2026-12-22"
+     },
+     {
+      "ID": 35,
+      "amount": "759.22",
+      "invoice": {
+       "ID": "RE-91052",
+       "customer_ID": "K-2018",
+       "dueDate": "2026-10-25",
+       "grossAmount": "759.22",
+       "invoiceDate": "2026-09-25",
+       "order_ID": "SO-60054",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91052",
+      "method": "Überweisung",
+      "paidOn": "2026-10-09"
+     },
+     {
+      "ID": 36,
+      "amount": "66573.36",
+      "invoice": {
+       "ID": "RE-91053",
+       "customer_ID": "K-2019",
+       "dueDate": "2026-12-01",
+       "grossAmount": "66573.36",
+       "invoiceDate": "2026-11-01",
+       "order_ID": "SO-60056",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91053",
+      "method": "Überweisung",
+      "paidOn": "2026-11-11"
+     },
+     {
+      "ID": 37,
+      "amount": "8692.95",
+      "invoice": {
+       "ID": "RE-91054",
+       "customer_ID": "K-2019",
+       "dueDate": "2026-12-03",
+       "grossAmount": "8692.95",
+       "invoiceDate": "2026-11-03",
+       "order_ID": "SO-60057",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91054",
+      "method": "Überweisung",
+      "paidOn": "2026-11-20"
+     },
+     {
+      "ID": 38,
+      "amount": "45064.11",
+      "invoice": {
+       "ID": "RE-91055",
+       "customer_ID": "K-2020",
+       "dueDate": "2026-12-14",
+       "grossAmount": "45064.11",
+       "invoiceDate": "2026-11-14",
+       "order_ID": "SO-60058",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91055",
+      "method": "Überweisung",
+      "paidOn": "2026-12-08"
+     },
+     {
+      "ID": 39,
+      "amount": "647.12",
+      "invoice": {
+       "ID": "RE-91056",
+       "customer_ID": "K-2020",
+       "dueDate": "2027-01-03",
+       "grossAmount": "647.12",
+       "invoiceDate": "2026-12-04",
+       "order_ID": "SO-60059",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91056",
+      "method": "Überweisung",
+      "paidOn": "2026-12-31"
+     },
+     {
+      "ID": 40,
+      "amount": "4663.61",
+      "invoice": {
+       "ID": "RE-91057",
+       "customer_ID": "K-2020",
+       "dueDate": "2026-11-26",
+       "grossAmount": "4663.61",
+       "invoiceDate": "2026-10-27",
+       "order_ID": "SO-60060",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91057",
+      "method": "Überweisung",
+      "paidOn": "2026-11-23"
+     },
+     {
+      "ID": 41,
+      "amount": "186175.50",
+      "invoice": {
+       "ID": "RE-91058",
+       "customer_ID": "K-2021",
+       "dueDate": "2026-11-29",
+       "grossAmount": "186175.50",
+       "invoiceDate": "2026-10-30",
+       "order_ID": "SO-60061",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91058",
+      "method": "Überweisung",
+      "paidOn": "2026-11-19"
+     },
+     {
+      "ID": 42,
+      "amount": "23324.00",
+      "invoice": {
+       "ID": "RE-91059",
+       "customer_ID": "K-2021",
+       "dueDate": "2026-11-01",
+       "grossAmount": "23324.00",
+       "invoiceDate": "2026-10-02",
+       "order_ID": "SO-60062",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91059",
+      "method": "Überweisung",
+      "paidOn": "2026-11-04"
+     },
+     {
+      "ID": 43,
+      "amount": "32867.80",
+      "invoice": {
+       "ID": "RE-91060",
+       "customer_ID": "K-2021",
+       "dueDate": "2026-09-28",
+       "grossAmount": "32867.80",
+       "invoiceDate": "2026-08-29",
+       "order_ID": "SO-60063",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91060",
+      "method": "Überweisung",
+      "paidOn": "2026-09-20"
+     },
+     {
+      "ID": 44,
+      "amount": "5755.79",
+      "invoice": {
+       "ID": "RE-91061",
+       "customer_ID": "K-2022",
+       "dueDate": "2026-12-03",
+       "grossAmount": "5755.79",
+       "invoiceDate": "2026-11-03",
+       "order_ID": "SO-60064",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91061",
+      "method": "Überweisung",
+      "paidOn": "2026-11-14"
+     },
+     {
+      "ID": 45,
+      "amount": "7047.18",
+      "invoice": {
+       "ID": "RE-91063",
+       "customer_ID": "K-2023",
+       "dueDate": "2026-12-09",
+       "grossAmount": "7047.18",
+       "invoiceDate": "2026-11-09",
+       "order_ID": "SO-60067",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91063",
+      "method": "Überweisung",
+      "paidOn": "2026-12-12"
+     },
+     {
+      "ID": 46,
+      "amount": "53818.94",
+      "invoice": {
+       "ID": "RE-91065",
+       "customer_ID": "K-2023",
+       "dueDate": "2027-01-16",
+       "grossAmount": "53818.94",
+       "invoiceDate": "2026-12-17",
+       "order_ID": "SO-60069",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91065",
+      "method": "Überweisung",
+      "paidOn": "2026-12-26"
+     },
+     {
+      "ID": 47,
+      "amount": "38650.60",
+      "invoice": {
+       "ID": "RE-91067",
+       "customer_ID": "K-2024",
+       "dueDate": "2026-11-27",
+       "grossAmount": "38650.60",
+       "invoiceDate": "2026-10-28",
+       "order_ID": "SO-60071",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91067",
+      "method": "Überweisung",
+      "paidOn": "2026-11-26"
+     },
+     {
+      "ID": 48,
+      "amount": "62691.58",
+      "invoice": {
+       "ID": "RE-91071",
+       "customer_ID": "K-2026",
+       "dueDate": "2027-01-17",
+       "grossAmount": "62691.58",
+       "invoiceDate": "2026-12-18",
+       "order_ID": "SO-60077",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91071",
+      "method": "Überweisung",
+      "paidOn": "2027-01-01"
+     },
+     {
+      "ID": 49,
+      "amount": "41560.75",
+      "invoice": {
+       "ID": "RE-91072",
+       "customer_ID": "K-2026",
+       "dueDate": "2026-10-24",
+       "grossAmount": "41560.75",
+       "invoiceDate": "2026-09-24",
+       "order_ID": "SO-60078",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91072",
+      "method": "Überweisung",
+      "paidOn": "2026-10-24"
+     },
+     {
+      "ID": 50,
+      "amount": "21348.60",
+      "invoice": {
+       "ID": "RE-91073",
+       "customer_ID": "K-2027",
+       "dueDate": "2026-11-21",
+       "grossAmount": "21348.60",
+       "invoiceDate": "2026-10-22",
+       "order_ID": "SO-60079",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91073",
+      "method": "Überweisung",
+      "paidOn": "2026-11-11"
+     },
+     {
+      "ID": 51,
+      "amount": "4451.79",
+      "invoice": {
+       "ID": "RE-91074",
+       "customer_ID": "K-2027",
+       "dueDate": "2026-09-27",
+       "grossAmount": "4451.79",
+       "invoiceDate": "2026-08-28",
+       "order_ID": "SO-60080",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91074",
+      "method": "Überweisung",
+      "paidOn": "2026-09-22"
+     },
+     {
+      "ID": 52,
+      "amount": "7092.40",
+      "invoice": {
+       "ID": "RE-91075",
+       "customer_ID": "K-2027",
+       "dueDate": "2026-11-20",
+       "grossAmount": "7092.40",
+       "invoiceDate": "2026-10-21",
+       "order_ID": "SO-60081",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91075",
+      "method": "Überweisung",
+      "paidOn": "2026-11-14"
+     },
+     {
+      "ID": 53,
+      "amount": "2339.30",
+      "invoice": {
+       "ID": "RE-91077",
+       "customer_ID": "K-2028",
+       "dueDate": "2026-10-23",
+       "grossAmount": "2339.30",
+       "invoiceDate": "2026-09-23",
+       "order_ID": "SO-60083",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91077",
+      "method": "Überweisung",
+      "paidOn": "2026-10-05"
+     },
+     {
+      "ID": 54,
+      "amount": "8504.33",
+      "invoice": {
+       "ID": "RE-91078",
+       "customer_ID": "K-2028",
+       "dueDate": "2026-10-14",
+       "grossAmount": "8504.33",
+       "invoiceDate": "2026-09-14",
+       "order_ID": "SO-60084",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91078",
+      "method": "Überweisung",
+      "paidOn": "2026-09-29"
+     },
+     {
+      "ID": 55,
+      "amount": "9032.10",
+      "invoice": {
+       "ID": "RE-91079",
+       "customer_ID": "K-2029",
+       "dueDate": "2026-10-26",
+       "grossAmount": "9032.10",
+       "invoiceDate": "2026-09-26",
+       "order_ID": "SO-60085",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91079",
+      "method": "Überweisung",
+      "paidOn": "2026-10-17"
+     },
+     {
+      "ID": 56,
+      "amount": "13494.60",
+      "invoice": {
+       "ID": "RE-91081",
+       "customer_ID": "K-2029",
+       "dueDate": "2026-12-31",
+       "grossAmount": "13494.60",
+       "invoiceDate": "2026-12-01",
+       "order_ID": "SO-60087",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91081",
+      "method": "Überweisung",
+      "paidOn": "2027-01-03"
+     },
+     {
+      "ID": 57,
+      "amount": "43453.80",
+      "invoice": {
+       "ID": "RE-91082",
+       "customer_ID": "K-2030",
+       "dueDate": "2026-11-18",
+       "grossAmount": "43453.80",
+       "invoiceDate": "2026-10-19",
+       "order_ID": "SO-60088",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91082",
+      "method": "Überweisung",
+      "paidOn": "2026-11-08"
+     },
+     {
+      "ID": 58,
+      "amount": "42765.98",
+      "invoice": {
+       "ID": "RE-91083",
+       "customer_ID": "K-2030",
+       "dueDate": "2026-12-26",
+       "grossAmount": "42765.98",
+       "invoiceDate": "2026-11-26",
+       "order_ID": "SO-60090",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91083",
+      "method": "Überweisung",
+      "paidOn": "2026-12-29"
+     },
+     {
+      "ID": 59,
+      "amount": "59.98",
+      "invoice": {
+       "ID": "RE-91084",
+       "customer_ID": "K-2031",
+       "dueDate": "2026-11-30",
+       "grossAmount": "59.98",
+       "invoiceDate": "2026-10-31",
+       "order_ID": "SO-60091",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91084",
+      "method": "Überweisung",
+      "paidOn": "2026-11-10"
+     },
+     {
+      "ID": 60,
+      "amount": "36593.69",
+      "invoice": {
+       "ID": "RE-91085",
+       "customer_ID": "K-2031",
+       "dueDate": "2026-10-31",
+       "grossAmount": "36593.69",
+       "invoiceDate": "2026-10-01",
+       "order_ID": "SO-60092",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91085",
+      "method": "Überweisung",
+      "paidOn": "2026-10-09"
+     },
+     {
+      "ID": 61,
+      "amount": "14769.09",
+      "invoice": {
+       "ID": "RE-91086",
+       "customer_ID": "K-2031",
+       "dueDate": "2026-12-28",
+       "grossAmount": "14769.09",
+       "invoiceDate": "2026-11-28",
+       "order_ID": "SO-60093",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91086",
+      "method": "Überweisung",
+      "paidOn": "2026-12-25"
+     },
+     {
+      "ID": 62,
+      "amount": "69.97",
+      "invoice": {
+       "ID": "RE-91087",
+       "customer_ID": "K-2032",
+       "dueDate": "2026-10-30",
+       "grossAmount": "69.97",
+       "invoiceDate": "2026-09-30",
+       "order_ID": "SO-60094",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91087",
+      "method": "Überweisung",
+      "paidOn": "2026-10-12"
+     },
+     {
+      "ID": 63,
+      "amount": "20372.80",
+      "invoice": {
+       "ID": "RE-91088",
+       "customer_ID": "K-2032",
+       "dueDate": "2026-10-26",
+       "grossAmount": "20372.80",
+       "invoiceDate": "2026-09-26",
+       "order_ID": "SO-60095",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91088",
+      "method": "Überweisung",
+      "paidOn": "2026-10-18"
+     },
+     {
+      "ID": 64,
+      "amount": "4098.36",
+      "invoice": {
+       "ID": "RE-91089",
+       "customer_ID": "K-2032",
+       "dueDate": "2026-12-07",
+       "grossAmount": "4098.36",
+       "invoiceDate": "2026-11-07",
+       "order_ID": "SO-60096",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91089",
+      "method": "Überweisung",
+      "paidOn": "2026-11-25"
+     },
+     {
+      "ID": 65,
+      "amount": "26730.97",
+      "invoice": {
+       "ID": "RE-91090",
+       "customer_ID": "K-2033",
+       "dueDate": "2026-12-11",
+       "grossAmount": "26730.97",
+       "invoiceDate": "2026-11-11",
+       "order_ID": "SO-60097",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91090",
+      "method": "Überweisung",
+      "paidOn": "2026-12-04"
+     },
+     {
+      "ID": 66,
+      "amount": "25069.61",
+      "invoice": {
+       "ID": "RE-91091",
+       "customer_ID": "K-2033",
+       "dueDate": "2026-12-03",
+       "grossAmount": "25069.61",
+       "invoiceDate": "2026-11-03",
+       "order_ID": "SO-60098",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91091",
+      "method": "Überweisung",
+      "paidOn": "2026-11-12"
+     },
+     {
+      "ID": 67,
+      "amount": "4998.00",
+      "invoice": {
+       "ID": "RE-91092",
+       "customer_ID": "K-2033",
+       "dueDate": "2026-12-03",
+       "grossAmount": "4998.00",
+       "invoiceDate": "2026-11-03",
+       "order_ID": "SO-60099",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91092",
+      "method": "Überweisung",
+      "paidOn": "2026-12-06"
+     },
+     {
+      "ID": 68,
+      "amount": "130864.30",
+      "invoice": {
+       "ID": "RE-91093",
+       "customer_ID": "K-2034",
+       "dueDate": "2026-11-04",
+       "grossAmount": "130864.30",
+       "invoiceDate": "2026-10-05",
+       "order_ID": "SO-60100",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91093",
+      "method": "Überweisung",
+      "paidOn": "2026-11-04"
+     },
+     {
+      "ID": 69,
+      "amount": "62720.14",
+      "invoice": {
+       "ID": "RE-91095",
+       "customer_ID": "K-2034",
+       "dueDate": "2026-10-16",
+       "grossAmount": "62720.14",
+       "invoiceDate": "2026-09-16",
+       "order_ID": "SO-60102",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91095",
+      "method": "Überweisung",
+      "paidOn": "2026-10-09"
+     },
+     {
+      "ID": 70,
+      "amount": "213864.42",
+      "invoice": {
+       "ID": "RE-91096",
+       "customer_ID": "K-2035",
+       "dueDate": "2026-10-22",
+       "grossAmount": "213864.42",
+       "invoiceDate": "2026-09-22",
+       "order_ID": "SO-60104",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91096",
+      "method": "Überweisung",
+      "paidOn": "2026-10-19"
+     },
+     {
+      "ID": 71,
+      "amount": "1128.12",
+      "invoice": {
+       "ID": "RE-91097",
+       "customer_ID": "K-2035",
+       "dueDate": "2027-01-02",
+       "grossAmount": "1128.12",
+       "invoiceDate": "2026-12-03",
+       "order_ID": "SO-60105",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91097",
+      "method": "Überweisung",
+      "paidOn": "2027-01-05"
+     },
+     {
+      "ID": 72,
+      "amount": "75148.50",
+      "invoice": {
+       "ID": "RE-91098",
+       "customer_ID": "K-2036",
+       "dueDate": "2026-11-05",
+       "grossAmount": "75148.50",
+       "invoiceDate": "2026-10-06",
+       "order_ID": "SO-60106",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91098",
+      "method": "Überweisung",
+      "paidOn": "2026-10-26"
+     },
+     {
+      "ID": 73,
+      "amount": "58512.30",
+      "invoice": {
+       "ID": "RE-91101",
+       "customer_ID": "K-2037",
+       "dueDate": "2026-11-26",
+       "grossAmount": "58512.30",
+       "invoiceDate": "2026-10-27",
+       "order_ID": "SO-60109",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91101",
+      "method": "Überweisung",
+      "paidOn": "2026-11-10"
+     },
+     {
+      "ID": 74,
+      "amount": "15505.70",
+      "invoice": {
+       "ID": "RE-91102",
+       "customer_ID": "K-2037",
+       "dueDate": "2026-12-30",
+       "grossAmount": "15505.70",
+       "invoiceDate": "2026-11-30",
+       "order_ID": "SO-60110",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91102",
+      "method": "Überweisung",
+      "paidOn": "2026-12-11"
+     },
+     {
+      "ID": 75,
+      "amount": "99376.19",
+      "invoice": {
+       "ID": "RE-91104",
+       "customer_ID": "K-2038",
+       "dueDate": "2026-10-11",
+       "grossAmount": "99376.19",
+       "invoiceDate": "2026-09-11",
+       "order_ID": "SO-60112",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91104",
+      "method": "Überweisung",
+      "paidOn": "2026-09-21"
+     },
+     {
+      "ID": 76,
+      "amount": "10495.80",
+      "invoice": {
+       "ID": "RE-91105",
+       "customer_ID": "K-2038",
+       "dueDate": "2026-10-05",
+       "grossAmount": "10495.80",
+       "invoiceDate": "2026-09-05",
+       "order_ID": "SO-60113",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91105",
+      "method": "Überweisung",
+      "paidOn": "2026-09-18"
+     },
+     {
+      "ID": 77,
+      "amount": "450.30",
+      "invoice": {
+       "ID": "RE-91106",
+       "customer_ID": "K-2038",
+       "dueDate": "2026-12-07",
+       "grossAmount": "450.30",
+       "invoiceDate": "2026-11-07",
+       "order_ID": "SO-60114",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91106",
+      "method": "Überweisung",
+      "paidOn": "2026-12-08"
+     },
+     {
+      "ID": 78,
+      "amount": "16873.01",
+      "invoice": {
+       "ID": "RE-91107",
+       "customer_ID": "K-2039",
+       "dueDate": "2026-11-24",
+       "grossAmount": "16873.01",
+       "invoiceDate": "2026-10-25",
+       "order_ID": "SO-60115",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91107",
+      "method": "Überweisung",
+      "paidOn": "2026-11-09"
+     },
+     {
+      "ID": 79,
+      "amount": "13665.96",
+      "invoice": {
+       "ID": "RE-91108",
+       "customer_ID": "K-2039",
+       "dueDate": "2027-01-14",
+       "grossAmount": "13665.96",
+       "invoiceDate": "2026-12-15",
+       "order_ID": "SO-60116",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91108",
+      "method": "Überweisung",
+      "paidOn": "2027-01-03"
+     },
+     {
+      "ID": 80,
+      "amount": "4488.68",
+      "invoice": {
+       "ID": "RE-91109",
+       "customer_ID": "K-2039",
+       "dueDate": "2027-01-05",
+       "grossAmount": "4488.68",
+       "invoiceDate": "2026-12-06",
+       "order_ID": "SO-60117",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91109",
+      "method": "Überweisung",
+      "paidOn": "2026-12-18"
+     },
+     {
+      "ID": 81,
+      "amount": "5205.06",
+      "invoice": {
+       "ID": "RE-91111",
+       "customer_ID": "K-2040",
+       "dueDate": "2026-09-27",
+       "grossAmount": "5205.06",
+       "invoiceDate": "2026-08-28",
+       "order_ID": "SO-60119",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91111",
+      "method": "Überweisung",
+      "paidOn": "2026-09-09"
+     },
+     {
+      "ID": 82,
+      "amount": "6711.01",
+      "invoice": {
+       "ID": "RE-91112",
+       "customer_ID": "K-2041",
+       "dueDate": "2026-10-22",
+       "grossAmount": "6711.01",
+       "invoiceDate": "2026-09-22",
+       "order_ID": "SO-60121",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91112",
+      "method": "Überweisung",
+      "paidOn": "2026-10-22"
+     },
+     {
+      "ID": 83,
+      "amount": "4093.60",
+      "invoice": {
+       "ID": "RE-91114",
+       "customer_ID": "K-2041",
+       "dueDate": "2026-11-23",
+       "grossAmount": "4093.60",
+       "invoiceDate": "2026-10-24",
+       "order_ID": "SO-60123",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91114",
+      "method": "Überweisung",
+      "paidOn": "2026-11-15"
+     },
+     {
+      "ID": 84,
+      "amount": "58675.33",
+      "invoice": {
+       "ID": "RE-91115",
+       "customer_ID": "K-2042",
+       "dueDate": "2026-10-04",
+       "grossAmount": "58675.33",
+       "invoiceDate": "2026-09-04",
+       "order_ID": "SO-60124",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91115",
+      "method": "Überweisung",
+      "paidOn": "2026-09-20"
+     },
+     {
+      "ID": 85,
+      "amount": "6747.30",
+      "invoice": {
+       "ID": "RE-91116",
+       "customer_ID": "K-2042",
+       "dueDate": "2026-11-13",
+       "grossAmount": "6747.30",
+       "invoiceDate": "2026-10-14",
+       "order_ID": "SO-60125",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91116",
+      "method": "Überweisung",
+      "paidOn": "2026-11-07"
+     },
+     {
+      "ID": 86,
+      "amount": "5583.24",
+      "invoice": {
+       "ID": "RE-91117",
+       "customer_ID": "K-2042",
+       "dueDate": "2026-12-24",
+       "grossAmount": "5583.24",
+       "invoiceDate": "2026-11-24",
+       "order_ID": "SO-60126",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91117",
+      "method": "Überweisung",
+      "paidOn": "2026-12-06"
+     },
+     {
+      "ID": 87,
+      "amount": "999.60",
+      "invoice": {
+       "ID": "RE-91118",
+       "customer_ID": "K-2043",
+       "dueDate": "2027-01-21",
+       "grossAmount": "999.60",
+       "invoiceDate": "2026-12-22",
+       "order_ID": "SO-60127",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91118",
+      "method": "Überweisung",
+      "paidOn": "2027-01-17"
+     },
+     {
+      "ID": 88,
+      "amount": "11006.31",
+      "invoice": {
+       "ID": "RE-91119",
+       "customer_ID": "K-2043",
+       "dueDate": "2026-10-13",
+       "grossAmount": "11006.31",
+       "invoiceDate": "2026-09-13",
+       "order_ID": "SO-60128",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91119",
+      "method": "Überweisung",
+      "paidOn": "2026-10-01"
+     },
+     {
+      "ID": 89,
+      "amount": "1986.11",
+      "invoice": {
+       "ID": "RE-91121",
+       "customer_ID": "K-2044",
+       "dueDate": "2026-12-22",
+       "grossAmount": "1986.11",
+       "invoiceDate": "2026-11-22",
+       "order_ID": "SO-60130",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91121",
+      "method": "Überweisung",
+      "paidOn": "2026-12-04"
+     },
+     {
+      "ID": 90,
+      "amount": "4098.36",
+      "invoice": {
+       "ID": "RE-91122",
+       "customer_ID": "K-2044",
+       "dueDate": "2026-11-28",
+       "grossAmount": "4098.36",
+       "invoiceDate": "2026-10-29",
+       "order_ID": "SO-60131",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91122",
+      "method": "Überweisung",
+      "paidOn": "2026-11-26"
+     },
+     {
+      "ID": 91,
+      "amount": "9346.26",
+      "invoice": {
+       "ID": "RE-91123",
+       "customer_ID": "K-2044",
+       "dueDate": "2026-12-05",
+       "grossAmount": "9346.26",
+       "invoiceDate": "2026-11-05",
+       "order_ID": "SO-60132",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91123",
+      "method": "Überweisung",
+      "paidOn": "2026-11-30"
+     },
+     {
+      "ID": 92,
+      "amount": "9390.53",
+      "invoice": {
+       "ID": "RE-91126",
+       "customer_ID": "K-2045",
+       "dueDate": "2026-11-18",
+       "grossAmount": "9390.53",
+       "invoiceDate": "2026-10-19",
+       "order_ID": "SO-60135",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91126",
+      "method": "Überweisung",
+      "paidOn": "2026-11-21"
+     },
+     {
+      "ID": 93,
+      "amount": "69579.30",
+      "invoice": {
+       "ID": "RE-91127",
+       "customer_ID": "K-2046",
+       "dueDate": "2026-11-13",
+       "grossAmount": "69579.30",
+       "invoiceDate": "2026-10-14",
+       "order_ID": "SO-60136",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91127",
+      "method": "Überweisung",
+      "paidOn": "2026-10-24"
+     },
+     {
+      "ID": 94,
+      "amount": "5109.86",
+      "invoice": {
+       "ID": "RE-91128",
+       "customer_ID": "K-2046",
+       "dueDate": "2026-10-10",
+       "grossAmount": "5109.86",
+       "invoiceDate": "2026-09-10",
+       "order_ID": "SO-60137",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91128",
+      "method": "Überweisung",
+      "paidOn": "2026-10-03"
+     },
+     {
+      "ID": 95,
+      "amount": "72303.21",
+      "invoice": {
+       "ID": "RE-91129",
+       "customer_ID": "K-2046",
+       "dueDate": "2026-12-16",
+       "grossAmount": "72303.21",
+       "invoiceDate": "2026-11-16",
+       "order_ID": "SO-60138",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91129",
+      "method": "Überweisung",
+      "paidOn": "2026-12-10"
+     },
+     {
+      "ID": 96,
+      "amount": "40600.42",
+      "invoice": {
+       "ID": "RE-91130",
+       "customer_ID": "K-2047",
+       "dueDate": "2026-12-01",
+       "grossAmount": "40600.42",
+       "invoiceDate": "2026-11-01",
+       "order_ID": "SO-60139",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91130",
+      "method": "Überweisung",
+      "paidOn": "2026-11-18"
+     },
+     {
+      "ID": 97,
+      "amount": "54543.65",
+      "invoice": {
+       "ID": "RE-91131",
+       "customer_ID": "K-2047",
+       "dueDate": "2026-10-27",
+       "grossAmount": "54543.65",
+       "invoiceDate": "2026-09-27",
+       "order_ID": "SO-60140",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91131",
+      "method": "Überweisung",
+      "paidOn": "2026-10-23"
+     },
+     {
+      "ID": 98,
+      "amount": "82255.18",
+      "invoice": {
+       "ID": "RE-91132",
+       "customer_ID": "K-2047",
+       "dueDate": "2026-11-04",
+       "grossAmount": "82255.18",
+       "invoiceDate": "2026-10-05",
+       "order_ID": "SO-60141",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91132",
+      "method": "Überweisung",
+      "paidOn": "2026-10-28"
+     },
+     {
+      "ID": 99,
+      "amount": "86116.97",
+      "invoice": {
+       "ID": "RE-91133",
+       "customer_ID": "K-2048",
+       "dueDate": "2026-12-13",
+       "grossAmount": "86116.97",
+       "invoiceDate": "2026-11-13",
+       "order_ID": "SO-60143",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91133",
+      "method": "Überweisung",
+      "paidOn": "2026-12-03"
+     },
+     {
+      "ID": 100,
+      "amount": "12128.48",
+      "invoice": {
+       "ID": "RE-91134",
+       "customer_ID": "K-2049",
+       "dueDate": "2026-10-02",
+       "grossAmount": "12128.48",
+       "invoiceDate": "2026-09-02",
+       "order_ID": "SO-60145",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91134",
+      "method": "Überweisung",
+      "paidOn": "2026-09-21"
+     }
+    ]
+   },
+   "tool": "filter_Payments"
+  },
+  {
+   "args": {
+    "expand": "invoice",
+    "select": "ID,invoice_ID,amount,reason,issuedOn"
+   },
+   "error": false,
+   "result": {
+    "value": [
+     {
+      "ID": "GS-7001",
+      "amount": "120.00",
+      "invoice": {
+       "ID": "RE-91003",
+       "customer_ID": "K-2001",
+       "dueDate": "2026-11-03",
+       "grossAmount": "890.71",
+       "invoiceDate": "2026-10-04",
+       "order_ID": "SO-60003",
+       "status": "paid"
+      },
+      "invoice_ID": "RE-91003",
+      "issuedOn": "2026-11-30",
+      "reason": "Preisdifferenz"
+     }
+    ]
+   },
+   "tool": "filter_CreditMemos"
+  },
+  {
+   "args": {
+    "filter": "invoice_ID eq 'RE-90022' or invoice_ID eq 'RE-90023'",
+    "select": "ID,invoice_ID,paidOn,amount"
+   },
+   "error": false,
+   "result": {
+    "value": []
+   },
+   "tool": "filter_Payments"
+  },
+  {
+   "args": {
+    "filter": "invoice_ID eq 'RE-90022' or invoice_ID eq 'RE-90023'",
+    "select": "ID,invoice_ID,amount,reason,issuedOn"
+   },
+   "error": false,
+   "result": {
+    "value": []
+   },
+   "tool": "filter_CreditMemos"
+  }
+ ],
+ "tool_count": 102,
+ "tool_definition_chars": 49983,
+ "usage": {
+  "cache_creation_input_tokens": 20502,
+  "cache_read_input_tokens": 32430,
+  "input_tokens": 8,
+  "output_tokens": 1517
+ }
+}

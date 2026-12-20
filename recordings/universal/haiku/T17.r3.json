@@ -1,0 +1,73 @@
+{
+ "claude_version": "2.1.353 (Claude Code)",
+ "cost_usd": 0.00175369,
+ "duration_ms": 12848,
+ "effort": null,
+ "error": "error_max_structured_output_retries",
+ "key": "27a3b9f2738c6586",
+ "model": "haiku",
+ "num_turns": 8,
+ "output": null,
+ "rep": 3,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "universal",
+ "task": "T17",
+ "tool_calls": [
+  {
+   "args": {
+    "action": "list",
+    "params": {
+     "filter": "ID eq 'RE-90017' and customer_ID eq 'K-1017'"
+    },
+    "target": "Invoices"
+   },
+   "error": false,
+   "result": {
+    "value": [
+     {
+      "ID": "RE-90017",
+      "customer_ID": "K-1017",
+      "dueDate": "2026-12-18",
+      "grossAmount": "1705.33",
+      "invoiceDate": "2026-11-18",
+      "order_ID": "SO-50017",
+      "status": "paid"
+     }
+    ]
+   },
+   "tool": "odata"
+  },
+  {
+   "args": {
+    "action": "list",
+    "params": {
+     "filter": "invoice_ID eq 'RE-90017'"
+    },
+    "target": "Payments"
+   },
+   "error": false,
+   "result": {
+    "value": [
+     {
+      "ID": 2,
+      "amount": "1705.33",
+      "invoice_ID": "RE-90017",
+      "method": "Überweisung",
+      "paidOn": "2026-12-15"
+     }
+    ]
+   },
+   "tool": "odata"
+  }
+ ],
+ "tool_count": 1,
+ "tool_definition_chars": 1159,
+ "usage": {
+  "cache_creation_input_tokens": 2883,
+  "cache_read_input_tokens": 17939,
+  "input_tokens": 12,
+  "output_tokens": 1993
+ }
+}

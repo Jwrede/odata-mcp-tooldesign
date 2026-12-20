@@ -1,0 +1,87 @@
+{
+ "claude_version": "2.1.353 (Claude Code)",
+ "cost_usd": 0.00044538000000000005,
+ "duration_ms": 3748,
+ "effort": null,
+ "error": null,
+ "key": "b903906fa05b42d3",
+ "model": "haiku",
+ "num_turns": 3,
+ "output": {
+  "answer": "Guten Tag Frau Brandt,\n\nIhre Bestellung mit der Bestellnummer PO-77812 (unsere Auftragsnummer SO-50001) ist bereits versandt. Sie wurde am 16.12.2026 per DHL verschickt und ist derzeit unterwegs.\n\nDie Sendungsnummer (DHL-Trackingnummer) lautet: JJD0012345678901\n\nEnthalten sind:\n- Pos. 10: Wärmepumpe Luft/Wasser 9 kW (1 Stück)\n- Pos. 20: Pufferspeicher 300 l (1 Stück)\n\nMit freundlichen Grüßen\nIhr Service-Team Nordwärme Großhandel",
+  "done": [],
+  "escalated": false
+ },
+ "rep": 3,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "curated",
+ "task": "T01",
+ "tool_calls": [
+  {
+   "args": {
+    "order": "PO-77812"
+   },
+   "error": false,
+   "result": {
+    "deliveries": [
+     {
+      "ID": "DL-80001",
+      "carrier": "DHL",
+      "deliveredOn": null,
+      "shippedOn": "2026-12-16",
+      "status": "in_transit",
+      "trackingNumber": "JJD0012345678901"
+     }
+    ],
+    "invoices": [],
+    "items": [
+     {
+      "delivered": 1,
+      "description": "Wärmepumpe Luft/Wasser 9 kW",
+      "item": 10,
+      "material": "M-2002",
+      "ordered": 1,
+      "plant": "HH01",
+      "returnable": 1,
+      "returned": 0,
+      "unitPrice": "7450.00"
+     },
+     {
+      "delivered": 1,
+      "description": "Pufferspeicher 300 l",
+      "item": 20,
+      "material": "M-2003",
+      "ordered": 1,
+      "plant": "HH01",
+      "returnable": 1,
+      "returned": 0,
+      "unitPrice": "980.00"
+     }
+    ],
+    "order": {
+     "ID": "SO-50001",
+     "cancelReason": null,
+     "customerReference": "PO-77812",
+     "orderDate": "2026-12-11",
+     "requestedDate": "2026-12-21",
+     "shipToCity": "Hamburg",
+     "shipToName": "Heizungsbau Brandt GmbH",
+     "shipToStreet": "Stresemannstraße 140",
+     "shipToZip": "22769",
+     "status": "shipped"
+    }
+   },
+   "tool": "get_order"
+  }
+ ],
+ "tool_count": 10,
+ "tool_definition_chars": 3444,
+ "usage": {
+  "cache_creation_input_tokens": 919,
+  "cache_read_input_tokens": 6018,
+  "input_tokens": 4,
+  "output_tokens": 402
+ }
+}

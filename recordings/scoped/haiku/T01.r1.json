@@ -1,0 +1,64 @@
+{
+ "claude_version": "2.1.353 (Claude Code)",
+ "cost_usd": 0.00257673,
+ "duration_ms": 13941,
+ "effort": null,
+ "error": "error_max_structured_output_retries",
+ "key": "32d64571824f29f4",
+ "model": "haiku",
+ "num_turns": 8,
+ "output": null,
+ "rep": 1,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "scoped",
+ "task": "T01",
+ "tool_calls": [
+  {
+   "args": {
+    "expand": "deliveries",
+    "filter": "customer_ID eq 'K-1001' and customerReference eq 'PO-77812'"
+   },
+   "error": false,
+   "result": {
+    "value": [
+     {
+      "ID": "SO-50001",
+      "cancelReason": null,
+      "currency": "EUR",
+      "customerReference": "PO-77812",
+      "customer_ID": "K-1001",
+      "deliveries": [
+       {
+        "ID": "DL-80001",
+        "carrier": "DHL",
+        "deliveredOn": null,
+        "order_ID": "SO-50001",
+        "shippedOn": "2026-12-16",
+        "status": "in_transit",
+        "trackingNumber": "JJD0012345678901"
+       }
+      ],
+      "orderDate": "2026-12-11",
+      "requestedDate": "2026-12-21",
+      "shipToCity": "Hamburg",
+      "shipToName": "Heizungsbau Brandt GmbH",
+      "shipToStreet": "Stresemannstraße 140",
+      "shipToZip": "22769",
+      "status": "shipped"
+     }
+    ]
+   },
+   "tool": "filter_SalesOrders"
+  }
+ ],
+ "tool_count": 26,
+ "tool_definition_chars": 16346,
+ "usage": {
+  "cache_creation_input_tokens": 3538,
+  "cache_read_input_tokens": 66303,
+  "input_tokens": 16,
+  "output_tokens": 2409
+ }
+}

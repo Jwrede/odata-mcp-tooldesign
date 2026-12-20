@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: CAP ERP service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: ERP seed is reproducible
+        run: |
+          python eval/make_seed.py
+          git diff --exit-code cap/db/data
+      - name: tests (metadata parsing, tool generation, tool code of all setups against CAP, grading, replay sample)
+        run: OMT_REQUIRE_CAP=1 pytest -v
+      - name: replay of all 1,000 recorded runs against fresh CAP services reproduces the committed results
+        run: |
+          omt measure --out /tmp/results --workers 6
+          omt measure --variant norules --reps 2 --out /tmp/results --workers 6
+          diff -ru results /tmp/results
+      - name: README tables match the results
+        run: |
+          omt report > /tmp/report.md
+          python scripts/check_readme.py /tmp/report.md
+      - name: example (one recorded run, replayed against the CAP service)
+        run: scripts/example.sh
